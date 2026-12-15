@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta property="og:image" content="https://segundaradio.42web.io/Assets/Img/logo.webp">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Equipo - SegundaRadio</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styleIndex.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="btn-back"><i class="fas fa-arrow-left"></i> <span>Volver al Catálogo</span></a>
+            <div class="logo">
+                <a href="index.html" aria-label="SegundaRadio - Inicio"><img src="Assets/Img/logo.webp" alt="SegundaRadio"></a>
+            </div>
+            <div class="header-spacer"></div>
+        </div>
+    </header>
+
+    <main class="product-detail-container">
+        <div class="product-main">
+            <!-- Galería de Fotos Interactiva -->
+            <div class="product-gallery">
+                <div class="main-img-container">
+                    <img id="main-img" src="" alt="Equipo">
+                </div>
+                <div class="thumbnails" id="gallery-thumbs"></div>
+            </div>
+
+            <!-- Información Principal y Compra -->
+            <div class="product-purchase">
+                <div class="detail-header-tags">
+                    <span id="product-status" class="status-tag tag-estado"></span>
+                </div>
+                <h1 id="product-title">Cargando equipo...</h1>
+                
+                <div class="detail-price-box">
+                    <span class="detail-price-label">Precio publicado</span>
+                    <p id="product-price" class="price-big"></p>
+                </div>
+                
+                <a id="btn-whatsapp-buy" href="#" target="_blank" class="btn-buy-whatsapp">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>Consultar / Comprar por WhatsApp</span>
+                </a>
+
+                <!-- Beneficios de compra -->
+                <div class="detail-perks">
+                    <div class="perk-item">
+                        <i class="fas fa-microchip"></i>
+                        <span>Probado y revisado en banco</span>
+                    </div>
+                    <div class="perk-item">
+                        <i class="fas fa-shield-halved"></i>
+                        <span>Fotos y descripción 100% reales</span>
+                    </div>
+                    <div class="perk-item">
+                        <i class="fas fa-truck-fast"></i>
+                        <span>Embalaje reforzado para envíos</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Descripción y Especificaciones -->
+        <div class="product-specs">
+            <div class="specs-header">
+                <i class="fas fa-clipboard-list"></i>
+                <h2>Descripción y Detalles Técnicos</h2>
+            </div>
+            <div class="specs-content" id="product-description"></div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="index.html" class="footer-logo-link" aria-label="SegundaRadio - Inicio">
+                    <img src="Assets/Img/logo.webp" alt="SegundaRadio" class="footer-logo">
+                </a>
+                <p>Pasión por la radioafición, instrumental y equipos con historia.</p>
+            </div>
+            <div class="footer-copy">
+                <p>&copy; 2026 SegundaRadio. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const params = new URLSearchParams(window.location.search);
+            const radioId = params.get('id');
+
+            if (!radioId) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            fetch('./get_radios.php')
+                .then(res => {
+                    if (!res.ok) {
+                        throw new Error(`HTTP error ${res.status}`);
+                    }
+                    return res.json();
+                })
+                .then(radios => {
+                    if (!Array.isArray(radios)) {
+                        throw new Error('El formato de datos no es válido.');
+                    }
+
+                    const equipo = radios.find(r => String(r.id) === String(radioId));
+                    if (!equipo) {
+                        document.querySelector('main').innerHTML = `
+                            <div style="text-align:center; padding: 80px 20px; background:white; border-radius:16px; margin:40px auto; max-width:600px; box-shadow:0 4px 20px rgba(0,0,0,0.06);">
+                                <i class="fas fa-triangle-exclamation" style="font-size:3rem; color:#e67e22; margin-bottom:15px;"></i>
+                                <h2>Equipo no encontrado</h2>
+                                <p style="color:#64748b; margin:15px 0 25px;">El equipo que buscas ya no está disponible o el enlace es incorrecto.</p>
+                                <a href="index.html" class="btn-detail" style="max-width:220px; margin:0 auto;">Volver al Catálogo</a>
+                            </div>
+                        `;
+                        return;
+                    }
+
+                    document.title = `${equipo.titulo || 'Equipo'} - SegundaRadio`;
+                    document.getElementById('product-title').innerText = equipo.titulo || 'Equipo sin título';
+                    document.getElementById('product-price').innerText = equipo.precio || 'Consultar';
+                    
+                    const descEl = document.getElementById('product-description');
+                    descEl.innerText = equipo.descripcion || 'Equipo revisado y en óptimas condiciones de funcionamiento. Consultanos para más detalles específicos de este modelo.';
+                    
+                    const statusTag = document.getElementById('product-status');
+                    if (equipo.estado && equipo.estado.trim() !== '') {
+                        statusTag.innerText = equipo.estado;
+                        statusTag.style.display = 'inline-block';
+                    } else {
+                        statusTag.style.display = 'none';
+                    }
+
+                    // Galería de imágenes interactiva
+                    let imgs = [];
+                    if (Array.isArray(equipo.imagenes) && equipo.imagenes.length > 0) {
+                        imgs = equipo.imagenes.filter(src => typeof src === 'string' && src.trim() !== '');
+                    } else if (equipo.imagen && typeof equipo.imagen === 'string' && equipo.imagen.trim() !== '') {
+                        imgs = [equipo.imagen.trim()];
+                    }
+
+                    if (imgs.length === 0) {
+                        imgs = ['Assets/Img/logo.webp'];
+                    }
+
+                    const mainImg = document.getElementById('main-img');
+                    mainImg.src = imgs[0];
+                    mainImg.alt = equipo.titulo || 'Equipo SegundaRadio';
+
+                    const thumbsContainer = document.getElementById('gallery-thumbs');
+                    thumbsContainer.innerHTML = '';
+                    
+                    if (imgs.length > 1) {
+                        thumbsContainer.style.display = 'flex';
+                        imgs.forEach((src, idx) => {
+                            const thumb = document.createElement('img');
+                            thumb.src = src;
+                            thumb.alt = `${equipo.titulo || 'Equipo'} miniatura ${idx + 1}`;
+                            if (idx === 0) thumb.classList.add('active');
+                            
+                            thumb.onclick = () => {
+                                mainImg.src = src;
+                                thumbsContainer.querySelectorAll('img').forEach(t => t.classList.remove('active'));
+                                thumb.classList.add('active');
+                            };
+                            thumbsContainer.appendChild(thumb);
+                        });
+                    } else {
+                        thumbsContainer.style.display = 'none';
+                    }
+
+                    // Botón de consulta a WhatsApp
+                    const mensajeWA = `Hola SegundaRadio! Quisiera consultar por el equipo: ${equipo.titulo || ''}. ¿Sigue disponible? \n\n ${window.location.href}`;
+                    document.getElementById('btn-whatsapp-buy').href = `https://wa.me/5491133973051?text=${encodeURIComponent(mensajeWA)}`;
+                })
+                .catch(err => {
+                    console.error('Error al cargar la información del equipo:', err);
+                    document.querySelector('main').innerHTML = `
+                        <div style="text-align:center; padding: 80px 20px; background:white; border-radius:16px; margin:40px auto; max-width:600px; box-shadow:0 4px 20px rgba(0,0,0,0.06);">
+                            <i class="fas fa-exclamation-circle" style="font-size:3rem; color:#e74c3c; margin-bottom:15px;"></i>
+                            <h2>Error de conexión</h2>
+                            <p style="color:#64748b; margin:15px 0 25px;">No se pudo cargar la información del catálogo.</p>
+                            <a href="index.html" class="btn-detail" style="max-width:220px; margin:0 auto;">Volver al Catálogo</a>
+                        </div>
+                    `;
+                });
+        });
+    </script>
+    <script src="scriptIndex.js"></script>
+</body>
+</html>

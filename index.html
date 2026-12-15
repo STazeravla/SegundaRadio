@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            property="og:image"
+            content="https://segundaradio.com/Assets/Img/logo.webp"
+        />
+        <title>SegundaRadio - Equipos de Radioaficionados e Instrumental</title>
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="styleIndex.css" />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        />
+    </head>
+    <body>
+        <!-- MENÚ LATERAL -->
+        <div id="sidebar" class="sidebar">
+            <a href="javascript:void(0)" class="closebtn" onclick="closeNav()"
+                >&times;</a
+            >
+            <div class="menu-content">
+                <h3>Categorías</h3>
+                <button class="dropdown-btn">
+                    Radios <i class="fa fa-caret-down"></i>
+                </button>
+                <div class="dropdown-container">
+                    <a
+                        href="javascript:void(0)"
+                        onclick="mostrarCategoria('categoria-vhf')"
+                        >VHF</a
+                    >
+                    <a
+                        href="javascript:void(0)"
+                        onclick="mostrarCategoria('categoria-uhf')"
+                        >UHF</a
+                    >
+                    <a
+                        href="javascript:void(0)"
+                        onclick="mostrarCategoria('categoria-hf')"
+                        >HF</a
+                    >
+                </div>
+                <a
+                    href="javascript:void(0)"
+                    onclick="mostrarCategoria('categoria-osciloscopios')"
+                    >Osciloscopios</a
+                >
+                <a
+                    href="javascript:void(0)"
+                    onclick="mostrarCategoria('categoria-handy')"
+                    >Handy</a
+                >
+                <a
+                    href="javascript:void(0)"
+                    onclick="mostrarCategoria('categoria-microfonos')"
+                    >Micrófonos</a
+                >
+                <a
+                    href="javascript:void(0)"
+                    onclick="mostrarCategoria('categoria-instrumental')"
+                    >Instrumental</a
+                >`
+
+                <hr />
+                <a href="javascript:void(0)" onclick="mostrarCategoria('todas')"
+                    >Ver Todo</a
+                >
+            </div>
+            `
+        </div>
+
+        <div id="main-overlay" onclick="closeNav()"></div>
+
+        <!-- ENCABEZADO -->
+        <header>
+            <div class="header-container">
+                <div class="menu-icon" onclick="openNav()" title="Abrir Menú">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+
+                <div class="logo">
+                    <a href="index.html" aria-label="SegundaRadio - Inicio"
+                        ><img src="Assets/Img/logo.webp" alt="SegundaRadio"
+                    /></a>
+                </div>
+
+                <div class="search-bar">
+                    <i class="fa fa-search search-icon"></i>
+                    <input
+                        type="text"
+                        id="buscador"
+                        placeholder="Buscar por modelo, marca o tipo..."
+                    />
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- HERO / BANNER PRINCIPAL -->
+            <section class="hero">
+                <div class="hero-content">
+                    <span class="hero-tag"
+                        ><i class="fas fa-broadcast-tower"></i>
+                        Radiocomunicaciones & Instrumental</span
+                    >
+                    <h1>Equipos con historia, listos para volver al aire</h1>
+                    <p>
+                        Radios de radioaficionados seleccionadas, revisadas en
+                        banco de trabajo y garantizadas.
+                    </p>
+                </div>
+            </section>
+
+            <!-- BARRA DE BENEFICIOS / CONFIANZA -->
+            <section class="trust-bar">
+                <div class="trust-container">
+                    <div class="trust-item">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h4>Revisión Técnica</h4>
+                            <p>Testeados en banco y potencia</p>
+                        </div>
+                    </div>
+                    <div class="trust-item">
+                        <i class="fas fa-camera"></i>
+                        <div>
+                            <h4>Fotos Reales</h4>
+                            <p>Imágenes del equipo exacto</p>
+                        </div>
+                    </div>
+                    <div class="trust-item">
+                        <i class="fas fa-box"></i>
+                        <div>
+                            <h4>Envíos Seguros</h4>
+                            <p>Embalaje especial protegido</p>
+                        </div>
+                    </div>
+                    <div class="trust-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <h4>Atención Directa</h4>
+                            <p>Asesoramiento técnico personalizado</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ÚLTIMOS INGRESOS (DESTACADOS) -->
+            <section class="featured-products">
+                <div class="section-header">
+                    <div class="badge-header">
+                        <i class="fas fa-bolt"></i> Novedades
+                    </div>
+                    <h2>Últimos Ingresos</h2>
+                    <p>
+                        Equipos destacados recién incorporados a nuestra
+                        estantería técnica
+                    </p>
+                </div>
+                <div class="products-grid" id="grid-destacados"></div>
+            </section>
+
+            <!-- FILTROS RÁPIDOS POR PASTILLAS (PILLS) -->
+            <section class="filter-section">
+                <div class="filter-container">
+                    <div class="filter-title">
+                        <i class="fas fa-layer-group"></i> Explorar Catálogo:
+                    </div>
+                    <div class="pills-wrapper" id="pills-categorias">
+                        <button
+                            class="pill-btn active"
+                            data-cat="todas"
+                            onclick="mostrarCategoria('todas')"
+                        >
+                            <i class="fas fa-th-large"></i> Todos
+                        </button>
+                        <button
+                            class="pill-btn"
+                            data-cat="categoria-vhf"
+                            onclick="mostrarCategoria('categoria-vhf')"
+                        >
+                            <i class="fas fa-wave-square"></i> VHF
+                        </button>
+                        <button
+                            class="pill-btn"
+                            data-cat="categoria-uhf"
+                            onclick="mostrarCategoria('categoria-uhf')"
+                        >
+                            <i class="fas fa-signal"></i> UHF
+                        </button>
+                        <button
+                            class="pill-btn"
+                            data-cat="categoria-hf"
+                            onclick="mostrarCategoria('categoria-hf')"
+                        >
+                            <i class="fas fa-globe"></i> HF
+                        </button>
+                        <button
+                            class="pill-btn"
+                            data-cat="categoria-handy"
+                            onclick="mostrarCategoria('categoria-handy')"
+                        >
+                            <i class="fas fa-walkie-talkie"></i> Handies
+                        </button>
+                        <button
+                            class="pill-btn"
+                            data-cat="categoria-osciloscopios"
+                            onclick="
+                                mostrarCategoria('categoria-osciloscopios')
+                            "
+                        >
+                            <i class="fas fa-microchip"></i> Osciloscopios
+                        </button>
+                        <button
+                            class="pill-btn"
+                            data-cat="categoria-microfonos"
+                            onclick="mostrarCategoria('categoria-microfonos')"
+                        >
+                            <i class="fas fa-microphone-lines"></i> Micrófonos
+                        </button>
+                        <button
+                            class="pill-btn"
+                            data-cat="categoria-instrumental"
+                            onclick="mostrarCategoria('categoria-instrumental')"
+                        >
+                            <i class="fas fa-screwdriver-wrench"></i>
+                            Instrumental
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CATÁLOGO POR CATEGORÍAS -->
+            <section id="catalogo">
+                <div id="categoria-vhf" class="product-section">
+                    <h2 class="category-title">
+                        <i class="fas fa-wave-square"></i> Radios / VHF
+                    </h2>
+                    <div class="products-grid"></div>
+                </div>
+
+                <div id="categoria-uhf" class="product-section">
+                    <h2 class="category-title">
+                        <i class="fas fa-signal"></i> Radios / UHF
+                    </h2>
+                    <div class="products-grid"></div>
+                </div>
+
+                <div id="categoria-hf" class="product-section">
+                    <h2 class="category-title">
+                        <i class="fas fa-globe"></i> Radios / HF
+                    </h2>
+                    <div class="products-grid"></div>
+                </div>
+
+                <div id="categoria-osciloscopios" class="product-section">
+                    <h2 class="category-title">
+                        <i class="fas fa-microchip"></i> Instrumental /
+                        Osciloscopios
+                    </h2>
+                    <div class="products-grid"></div>
+                </div>
+
+                <div id="categoria-handy" class="product-section">
+                    <h2 class="category-title">
+                        <i class="fas fa-walkie-talkie"></i> Handies
+                    </h2>
+                    <div class="products-grid"></div>
+                </div>
+
+                <div id="categoria-microfonos" class="product-section">
+                    <h2 class="category-title">
+                        <i class="fas fa-microphone-lines"></i> Micrófonos
+                    </h2>
+                    <div class="products-grid"></div>
+                </div>
+
+                <div id="categoria-instrumental" class="product-section">
+                    <h2 class="category-title">
+                        <i class="fas fa-screwdriver-wrench"></i> Instrumental
+                    </h2>
+                    <div class="products-grid"></div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-container">
+                <div class="footer-brand">
+                    <a
+                        href="index.html"
+                        class="footer-logo-link"
+                        aria-label="SegundaRadio - Inicio"
+                    >
+                        <img
+                            src="Assets/Img/logo.webp"
+                            alt="SegundaRadio"
+                            class="footer-logo"
+                        />
+                    </a>
+                    <p>
+                        Pasión por la radioafición, instrumental y equipos con
+                        historia.
+                    </p>
+                </div>
+                <div class="footer-copy">
+                    <p>
+                        &copy; 2026 SegundaRadio. Todos los derechos reservados.
+                    </p>
+                </div>
+            </div>
+        </footer>
+
+        <a
+            href="https://wa.me/5491133973051"
+            class="whatsapp-float"
+            target="_blank"
+            title="Consultar por WhatsApp"
+        >
+            <i class="fab fa-whatsapp"></i>
+            <span class="whatsapp-tooltip">¿Consultas? Escribinos</span>
+        </a>
+
+        <script src="scriptIndex.js"></script>
+    </body>
+</html>

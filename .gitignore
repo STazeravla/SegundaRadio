@@ -1,0 +1,9 @@
+database/*
+!database/.gitkeep
+Assets/Img/uploads/*
+!Assets/Img/uploads/.gitkeep
+.env
+config/secrets.php
+.DS_Store
+Thumbs.db
+*.log

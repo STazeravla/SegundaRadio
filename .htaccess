@@ -1,0 +1,10 @@
+# Proteger el archivo de datos directamente
+<Files "radios.json">
+    Order deny,allow
+    Deny from all
+</Files>
+
+# Redirección obligatoria a HTTPS
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

@@ -1,0 +1,40 @@
+[
+    {
+        "id": 1788742765,
+        "titulo": "Hola pa ya funciona",
+        "categoria": "categoria-vhf",
+        "precio": "$1000000",
+        "estado": "",
+        "descripcion": "",
+        "destacado": true,
+        "imagenes": [
+            "Assets\/Img\/uploads\/1788742765_0_otto.png"
+        ]
+    },
+    {
+        "id": 1788742411,
+        "titulo": "acs",
+        "categoria": "categoria-hf",
+        "precio": "43555",
+        "estado": "",
+        "descripcion": "",
+        "destacado": false,
+        "imagenes": [
+            "Assets\/Img\/uploads\/1788742411_0_tuxTemplar2.png",
+            "Assets\/Img\/uploads\/1788742411_1_tuxNeo3.png",
+            "Assets\/Img\/uploads\/1788742411_2_tuxNeo2.png"
+        ]
+    },
+    {
+        "id": 1788741303,
+        "titulo": "Yaesu FT-2980R 80 Watts. VHF",
+        "categoria": "categoria-vhf",
+        "precio": "$3.800",
+        "estado": "",
+        "descripcion": "",
+        "destacado": true,
+        "imagenes": [
+            "Assets\/Img\/uploads\/1788741303_0_FT-2980R_thumb.jpg"
+        ]
+    }
+]

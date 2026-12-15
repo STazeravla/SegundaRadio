@@ -1,0 +1,23 @@
+1. Crear repositorio.
+2. Integrar DB.
+3. Integrar API (en PHP)
+4. Medidas de seguridad (TLS, forzar HTTPS, seguridad en cabeceras HTTP).
+5. Alojar página en la PI 400 (Final).
+
+Qué agregar a la lista (Roadmap completo)
+
+    Autenticación y protección del Panel Admin (admin/):
+
+        En tu árbol de archivos anterior tenías login.php y logout.php. Hay que integrarlos dentro de admin/ usando password_hash() / password_verify() y sesiones PHP ($_SESSION), además de tokens CSRF en los formularios para que nadie pueda forzar acciones si tu papá tiene la sesión abierta.
+
+    Procesamiento y optimización automática de imágenes (php-gd):
+
+        Cuando tu papá suba fotos sacadas con el celular (que suelen pesar 4–6 MB en JPG/HEIC), un script en PHP las redimensiona (ej. máximo 1200 px de ancho), les quita los metadatos EXIF (ubicación GPS, modelo de teléfono) y las convierte directo a .webp ligero antes de guardarlas en uploads/.
+
+    Protección directa de la carpeta database/ y subida de archivos:
+
+        En Apache, bloquear el acceso web directo a database/segundaradio.db mediante .htaccess (Require all denied), y validar el tipo MIME real de las fotos subidas (finfo_file()) para evitar que alguien intente subir un .php disfrazado de imagen.
+
+    Script de Backup automático (cron) en la Pi 400:
+
+        Una tarea programada diaria que haga un volcado seguro de SQLite (sqlite3 segundaradio.db ".backup 'backup.db'") y empaquete uploads/ en un .tar.gz hacia un disco externo o carpeta de respaldo.
